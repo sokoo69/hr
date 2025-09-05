@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    },
+    {
+      "src": "api/**/*.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ],
+  "env": {
+    "MONGODB_URI": "mongodb+srv://saykotbiswascse_db_user:UvIoQzpDfJ98BTHs@employeemanagementsyste.wauhuiz.mongodb.net/employee_management_system?retryWrites=true&w=majority&appName=employeemanagementsystem",
+    "NODE_ENV": "production",
+    "JWT_SECRET": "employee_management_system_production_jwt_secret_2024_very_secure_key"
+  }
+}
